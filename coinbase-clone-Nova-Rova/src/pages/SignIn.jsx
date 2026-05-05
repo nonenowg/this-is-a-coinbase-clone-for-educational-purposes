@@ -25,7 +25,7 @@ function SignIn() {
       const res = await fetch(`${API}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include", 
+        credentials: "include", // receive the HTTP-only cookie
         body: JSON.stringify(form),
       });
 
@@ -47,6 +47,9 @@ function SignIn() {
 
   return (
     <section className="mx-auto flex w-full max-w-md flex-col px-4 py-16 sm:px-6">
+      <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <strong>⚠️ Demo project only.</strong> This is not the real Coinbase. Please do not use your real password or any sensitive information.
+      </div>
       <h1 className="text-3xl font-bold tracking-tight text-slate-900">Sign in to Coinbase</h1>
       <p className="mt-3 text-sm text-slate-600">Welcome back. Enter your credentials to continue.</p>
 

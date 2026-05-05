@@ -70,6 +70,10 @@ function Navbar() {
       className="sticky top-0 z-50 border-b border-[#dfe5ef] bg-white"
       onMouseLeave={() => setActiveMenu(null)}
     >
+      {/* Demo warning banner */}
+      <div className="bg-amber-400 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+        ⚠️ This is a student demo project — not the real Coinbase. Do not enter your real password or financial information.
+      </div>
       <div className="mx-auto flex w-full max-w-[1580px] items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-6">
           {mobileMenuOpen && mobileActiveSection ? (
@@ -113,6 +117,12 @@ function Navbar() {
           {user ? (
             // ── Logged-in state ──
             <>
+              <Link
+                to="/add-crypto"
+                className="hidden rounded-full border border-[#0052ff] px-4 py-2.5 text-base font-semibold text-[#0052ff] transition-colors hover:bg-[#eef3ff] sm:block"
+              >
+                + Add Crypto
+              </Link>
               <Link
                 to="/profile"
                 className="hidden items-center gap-2 rounded-full bg-[#f0f2f5] px-4 py-2.5 text-base font-semibold text-slate-900 transition-colors hover:bg-[#e5ebf5] sm:flex"
@@ -173,6 +183,15 @@ function Navbar() {
                 {/* Mobile auth links */}
                 {user ? (
                   <>
+                    <li>
+                      <Link
+                        to="/add-crypto"
+                        onClick={closeMobileMenu}
+                        className="flex w-full items-center rounded-xl px-3 py-2 text-2xl font-medium text-[#0052ff]"
+                      >
+                        + Add Crypto
+                      </Link>
+                    </li>
                     <li>
                       <Link
                         to="/profile"
